@@ -25,7 +25,14 @@ SECRET_KEY = 'django-insecure---vnm6-4tzj!p-h5*!2plko*57uo4kc65^o-9oihkdt&0$%zzf
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+# Lock dev host to a single origin to avoid CSRF/cookie mismatch.
+# Use ONLY: http://127.0.0.1:8000
+ALLOWED_HOSTS = ["127.0.0.1"]
+CSRF_TRUSTED_ORIGINS = ["http://127.0.0.1:8000"]
+
+# Make cookie behavior explicit for local development.
+CSRF_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SAMESITE = "Lax"
 
 
 # Application definition
@@ -42,6 +49,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -121,6 +129,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [
+    BASE_DIR.parent.parent / 'img',
+]
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# Media files (Audio files for calm-zone)
+MEDIA_URL = '/media/'
+# Navigate up to reach calm-zone/Audios folder (note: capital A)
+MEDIA_ROOT = BASE_DIR.parent.parent.parent.parent / 'calm-zone' / 'Audios'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -129,4 +146,20 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 AUTH_USER_MODEL = 'core.CustomUser'
 
-LOGIN_URL = '/'
+LOGIN_URL = '/login/'
+
+# Email configuration
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+# Whitenoise - only use in production (not development)
+if not DEBUG:
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+    # In production, add media files to static files
+    STATICFILES_DIRS += [MEDIA_ROOT]
+
+EMAIL_HOST_USER = 'juhilichandanshive@gmail.com'  # Replace with your Gmail
+EMAIL_HOST_PASSWORD = 'oymr ccid bedw hqur'  # Replace with your Gmail app password
+DEFAULT_FROM_EMAIL = 'uhilichandanshive@gmail.com'  # Replace with your Gmail

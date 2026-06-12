@@ -428,6 +428,68 @@
             margin-top: 4px;
         }
 
+        .workflow-section {
+            padding: 52px 7% 64px 7%;
+            background: linear-gradient(to bottom, #F7FAFF 0%, #FFFFFF 100%);
+            border-top: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1040px;
+            margin: 0 auto;
+        }
+
+        .workflow-step-card {
+            background: #FFFFFF;
+            border-radius: 18px;
+            padding: 20px 18px 18px;
+            box-shadow: 0 14px 40px rgba(15, 23, 42, 0.07);
+            border: 1px solid #E2E8F0;
+            text-align: left;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+
+        .workflow-step-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+            border-color: rgba(56, 189, 248, 0.65);
+        }
+
+        .workflow-step-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .workflow-step-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: radial-gradient(circle at 30% 20%, #FFFFFF, rgba(219, 234, 254, 0.4)),
+                        linear-gradient(135deg, #0EA5E9, #22C55E);
+            color: #FFFFFF;
+            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+        }
+
+        .workflow-step-title {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .workflow-step-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
         .footer {
             padding: 18px 7% 26px;
             font-size: 12px;
@@ -452,6 +514,10 @@
             .feature-grid {
                 grid-template-columns: minmax(0, 1fr);
             }
+
+            .workflow-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
         }
 
         @media (max-width: 640px) {
@@ -465,6 +531,14 @@
 
             .section {
                 padding: 32px 16px 40px;
+            }
+
+            .workflow-section {
+                padding: 36px 16px 44px;
+            }
+
+            .workflow-steps {
+                grid-template-columns: minmax(0, 1fr);
             }
         }
     </style>
@@ -611,6 +685,62 @@
                             Sentiment &amp; urgency detection, auto‑generated visit summaries,
                             and follow‑up care suggestions that keep patients supported beyond the call.
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="workflow-section">
+                <div class="section-header">
+                    <h2 class="section-title">How NiroSync AI works</h2>
+                    <p class="section-subtitle">
+                        A simple, clinically-aware workflow that captures patient stories in their own words
+                        and delivers structured, review‑ready notes to your care team.
+                    </p>
+                </div>
+
+                <div class="workflow-steps">
+                    <div class="workflow-step-card reveal-on-scroll">
+                        <div class="workflow-step-header">
+                            <div class="workflow-step-icon">🎙</div>
+                            <div class="workflow-step-title">Patient speaks symptoms</div>
+                        </div>
+                        <p class="workflow-step-text">
+                            Patients describe what they’re feeling in natural language over voice, in Hindi,
+                            English, or a mix of both.
+                        </p>
+                    </div>
+
+                    <div class="workflow-step-card reveal-on-scroll">
+                        <div class="workflow-step-header">
+                            <div class="workflow-step-icon">🤖</div>
+                            <div class="workflow-step-title">AI analyzes &amp; triages</div>
+                        </div>
+                        <p class="workflow-step-text">
+                            NiroSync AI parses symptoms, duration, and risk factors while estimating sentiment
+                            and urgency in the background.
+                        </p>
+                    </div>
+
+                    <div class="workflow-step-card reveal-on-scroll">
+                        <div class="workflow-step-header">
+                            <div class="workflow-step-icon">📑</div>
+                            <div class="workflow-step-title">Structured summary created</div>
+                        </div>
+                        <p class="workflow-step-text">
+                            A clean, structured clinical summary is generated with key complaints, timelines,
+                            and red‑flag indicators clearly highlighted.
+                        </p>
+                    </div>
+
+                    <div class="workflow-step-card reveal-on-scroll">
+                        <div class="workflow-step-header">
+                            <div class="workflow-step-icon">🩺</div>
+                            <div class="workflow-step-title">Doctor reviews &amp; consults</div>
+                        </div>
+                        <p class="workflow-step-text">
+                            Doctors quickly review the summary, confirm next steps, and move into consultation
+                            with more context and less admin work.
+                        </p>
                     </div>
                 </div>
             </section>
